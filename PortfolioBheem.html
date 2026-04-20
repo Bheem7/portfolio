@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bheemeshwar Ganji — Business Analyst · Career Educator · Researcher</title>
+<meta name="description" content="Professional portfolio of Bheemeshwar Ganji — Business Analyst, Career Development Educator, and Change Management Researcher based in London, UK." />
+<meta property="og:title" content="Bheemeshwar Ganji — Portfolio" />
+<meta property="og:description" content="Business Analyst | Career Educator | HELIX-5 Researcher | London, UK" />
+<meta property="og:type" content="website" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* ═══════════════════════════════════════════════════
+   TOKENS & RESET
+═══════════════════════════════════════════════════ */
+:root {
+  --navy:      #0F1B3D;
+  --navy-mid:  #162150;
+  --navy-light:#1E2D6B;
+  --teal:      #0D9488;
+  --teal-light:#14B8A6;
+  --gold:      #C9972A;
+  --gold-light:#E8B84B;
+  --cream:     #F5F0E8;
+  --off-white: #FAFAF8;
+  --muted:     #8A93A8;
+  --text:      #E8EAF0;
+  --text-dark: #1A1F2E;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+
+  --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── Custom Cursor ── */
+#cursor {
+  width: 10px; height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: screen;
+}
+#cursor-ring {
+  width: 40px; height: 40px;
+  border: 1px solid rgba(201,151,42,0.5);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s var(--transition), width 0.3s, height 0.3s, border-color 0.3s;
+}
+body:hover #cursor { opacity: 1; }
+
+/* ── Noise Overlay ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+}
+
+/* ═══════════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 4rem;
+  transition: background var(--transition), backdrop-filter var(--transition), padding var(--transition);
+}
+nav.scrolled {
+  background: rgba(15,27,61,0.92);
+  backdrop-filter: blur(20px);
+  padding: 1rem 4rem;
+  border-bottom: 1px solid rgba(201,151,42,0.12);
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width var(--transition);
+}
+.nav-links a:hover { color: var(--cream); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ═══════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 8rem 4rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated mesh background */
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(13,148,136,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 20% 80%, rgba(22,33,80,0.8) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 90% 10%, rgba(201,151,42,0.07) 0%, transparent 60%);
+  animation: meshShift 12s ease-in-out infinite alternate;
+}
+@keyframes meshShift {
+  0%   { transform: scale(1) translate(0,0); }
+  100% { transform: scale(1.05) translate(1%, 1%); }
+}
+
+/* Floating orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  animation: float 8s ease-in-out infinite alternate;
+}
+.orb-1 { width: 400px; height: 400px; background: rgba(13,148,136,0.15); right: 5%; top: 10%; animation-delay: 0s; }
+.orb-2 { width: 250px; height: 250px; background: rgba(201,151,42,0.10); right: 25%; bottom: 15%; animation-delay: -3s; }
+.orb-3 { width: 180px; height: 180px; background: rgba(30,45,107,0.6); left: 40%; top: 30%; animation-delay: -6s; }
+@keyframes float {
+  0%   { transform: translate(0,0) scale(1); }
+  100% { transform: translate(20px,20px) scale(1.05); }
+}
+
+/* Grid lines */
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,151,42,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,151,42,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal-light);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s var(--ease-spring) 0.3s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 2rem; height: 1px;
+  background: var(--teal-light);
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--cream);
+  letter-spacing: -0.02em;
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-spring) 0.5s forwards;
+}
+.hero-name .accent { color: var(--gold); font-style: italic; }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 300;
+  color: var(--muted);
+  margin-top: 1rem;
+  line-height: 1.6;
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-spring) 0.7s forwards;
+}
+
+.hero-summary {
+  font-size: 0.95rem;
+  color: rgba(232,234,240,0.75);
+  max-width: 520px;
+  margin-top: 1.5rem;
+  line-height: 1.85;
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-spring) 0.9s forwards;
+}
+
+.hero-ctas {
+  display: flex; gap: 1rem;
+  margin-top: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-spring) 1.1s forwards;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: var(--gold);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: none;
+  transition: transform 0.25s var(--ease-spring), box-shadow var(--transition), background var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--gold-light);
+  transform: translateX(-100%);
+  transition: transform 0.35s var(--transition);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,151,42,0.35); }
+.btn-primary:hover::before { transform: translateX(0); }
+.btn-primary span { position: relative; z-index: 1; }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: transparent;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(232,234,240,0.25);
+  cursor: none;
+  transition: border-color var(--transition), color var(--transition), transform 0.25s var(--ease-spring);
+}
+.btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+/* Stats row */
+.hero-stats {
+  display: flex; gap: 2.5rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(201,151,42,0.15);
+  opacity: 0;
+  animation: fadeUp 0.9s var(--ease-spring) 1.3s forwards;
+}
+.stat-item { text-align: left; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 600;
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; margin-top: 0.25rem; }
+
+/* Hero visual — right side */
+.hero-visual {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0;
+  animation: fadeIn 1.2s ease 0.8s forwards;
+}
+
+.profile-frame {
+  position: relative;
+  width: 360px; height: 400px;
+}
+.profile-card {
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy-light) 100%);
+  border: 1px solid rgba(201,151,42,0.2);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,151,42,0.1);
+}
+.profile-card::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(201,151,42,0.08) 60deg, transparent 120deg);
+  animation: rotate 12s linear infinite;
+}
+@keyframes rotate { to { transform: rotate(360deg); } }
+
+.profile-initials {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.initials-circle {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: white;
+  border: 3px solid rgba(201,151,42,0.4);
+  box-shadow: 0 0 40px rgba(13,148,136,0.3);
+  margin-bottom: 1.2rem;
+}
+.profile-info-card { text-align: center; padding: 0 1.5rem; }
+.profile-info-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+.profile-info-card p {
+  font-size: 0.78rem;
+  color: var(--teal-light);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 0.3rem;
+}
+.profile-tags {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem;
+  margin-top: 1.2rem;
+}
+.profile-tag {
+  padding: 0.25rem 0.75rem;
+  background: rgba(201,151,42,0.12);
+  border: 1px solid rgba(201,151,42,0.25);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-light);
+  font-family: var(--font-mono);
+}
+
+/* Floating badges */
+.badge {
+  position: absolute;
+  background: var(--navy);
+  border: 1px solid rgba(201,151,42,0.3);
+  padding: 0.6rem 1rem;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--cream);
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.badge-1 { top: -20px; right: -30px; color: var(--teal-light); border-color: var(--teal); animation: badgePulse 3s ease-in-out infinite; }
+.badge-2 { bottom: 40px; left: -40px; color: var(--gold-light); border-color: var(--gold); animation: badgePulse 3s ease-in-out 1.5s infinite; }
+.badge-3 { bottom: -20px; right: 20px; color: var(--muted); animation: badgePulse 3s ease-in-out 0.8s infinite; }
+@keyframes badgePulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeIn 1s ease 2s forwards;
+  z-index: 2;
+}
+.scroll-hint span { font-size: 0.65rem; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; }
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { transform: scaleY(1); opacity: 1; }
+  50% { transform: scaleY(0.5); opacity: 0.3; }
+}
+
+/* ═══════════════════════════════════════════════════
+   SECTION SCAFFOLD
+═══════════════════════════════════════════════════ */
+section { position: relative; padding: 8rem 4rem; overflow: hidden; }
+
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal-light);
+  margin-bottom: 1rem;
+}
+.section-eyebrow::before {
+  content: '';
+  width: 1.5rem; height: 1px;
+  background: var(--teal-light);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  color: var(--cream);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.section-title em { color: var(--gold); font-style: italic; }
+
+.section-subtitle {
+  font-size: 0.95rem;
+  color: var(--muted);
+  max-width: 550px;
+  margin-bottom: 4rem;
+  line-height: 1.8;
+}
+
+/* Reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+.reveal-delay-6 { transition-delay: 0.6s; }
+
+/* ═══════════════════════════════════════════════════
+   ABOUT / PILLARS
+═══════════════════════════════════════════════════ */
+#about {
+  background: var(--navy-mid);
+}
+#about::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.about-text p {
+  font-size: 1rem;
+  color: rgba(232,234,240,0.8);
+  line-height: 1.9;
+  margin-bottom: 1.25rem;
+}
+.about-text p strong { color: var(--gold-light); font-weight: 500; }
+
+.about-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(201,151,42,0.1);
+}
+.pillar {
+  background: var(--navy);
+  padding: 2rem;
+  transition: background var(--transition), transform var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.pillar::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 2px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+.pillar:hover { background: rgba(30,45,107,0.5); transform: translateY(-2px); }
+.pillar:hover::before { transform: scaleX(1); }
+.pillar-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+.pillar h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+.pillar p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+/* ═══════════════════════════════════════════════════
+   EXPERIENCE
+═══════════════════════════════════════════════════ */
+#experience { background: var(--navy); }
+
+.exp-timeline {
+  position: relative;
+  padding-left: 2px;
+}
+.exp-timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), var(--teal), transparent);
+}
+
+.exp-item {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 3rem;
+  margin-bottom: 4rem;
+  padding-left: 2.5rem;
+  position: relative;
+}
+.exp-item::before {
+  content: '';
+  position: absolute;
+  left: -5px; top: 8px;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--navy);
+  box-shadow: 0 0 16px rgba(201,151,42,0.5);
+}
+
+.exp-meta { padding-top: 0.1rem; }
+.exp-period {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--teal-light);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+.exp-company {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.25rem;
+}
+.exp-location {
+  font-size: 0.72rem;
+  color: var(--muted);
+  display: flex; align-items: center; gap: 0.3rem;
+}
+
+.exp-content {}
+.exp-role {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+.exp-sub {
+  font-size: 0.8rem;
+  color: var(--teal-light);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-mono);
+}
+.exp-desc {
+  font-size: 0.95rem;
+  color: rgba(232,234,240,0.75);
+  line-height: 1.85;
+  margin-bottom: 1.5rem;
+}
+
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(201,151,42,0.08);
+  margin-top: 1.5rem;
+}
+.exp-card {
+  background: rgba(22,33,80,0.6);
+  padding: 1.2rem 1.25rem;
+  transition: background var(--transition);
+  border-left: 2px solid transparent;
+  transition: all var(--transition);
+}
+.exp-card:hover { background: rgba(30,45,107,0.8); border-left-color: var(--teal); }
+.exp-card h5 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.03em;
+}
+.exp-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+/* Metrics */
+.exp-metrics {
+  display: flex; gap: 2rem;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: rgba(13,148,136,0.06);
+  border: 1px solid rgba(13,148,136,0.15);
+}
+.exp-metric { text-align: center; }
+.exp-metric-val {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+.exp-metric-lbl { font-size: 0.7rem; color: var(--muted); margin-top: 0.25rem; }
+
+/* ═══════════════════════════════════════════════════
+   SKILLS
+═══════════════════════════════════════════════════ */
+#skills {
+  background: var(--navy-mid);
+}
+#skills::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(13,148,136,0.5), transparent);
+}
+
+.skills-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.skill-group {
+  background: rgba(15,27,61,0.8);
+  border: 1px solid rgba(201,151,42,0.1);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.skill-group::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--transition);
+}
+.skill-group:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201,151,42,0.25);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.skill-group:hover::before { transform: scaleX(1); }
+
+.sg-1::before { background: var(--teal); }
+.sg-2::before { background: var(--gold); }
+.sg-3::before { background: #7C3AED; }
+.sg-4::before { background: #D97706; }
+.sg-5::before { background: #DC2626; }
+.sg-6::before { background: #059669; }
+
+.skill-group-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+.skill-group-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 1rem;
+}
+
+.skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.skill-tag {
+  padding: 0.3rem 0.7rem;
+  background: rgba(201,151,42,0.08);
+  border: 1px solid rgba(201,151,42,0.15);
+  font-size: 0.7rem;
+  color: rgba(232,234,240,0.75);
+  font-family: var(--font-mono);
+  letter-spacing: 0.03em;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.skill-tag:hover {
+  background: rgba(201,151,42,0.18);
+  color: var(--gold-light);
+  border-color: rgba(201,151,42,0.4);
+}
+
+/* Proficiency bars */
+.skill-bars { margin-top: 1rem; }
+.skill-bar-item { margin-bottom: 0.75rem; }
+.skill-bar-label {
+  display: flex; justify-content: space-between;
+  font-size: 0.75rem; color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+.skill-bar-track {
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  position: relative;
+  overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s var(--transition);
+}
+.skill-bar-fill.animated { transform: scaleX(1); }
+
+/* ═══════════════════════════════════════════════════
+   RESEARCH / HELIX-5
+═══════════════════════════════════════════════════ */
+#research {
+  background: var(--navy);
+  position: relative;
+}
+#research::after {
+  content: 'HELIX-5';
+  position: absolute;
+  right: -1rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  font-family: var(--font-display);
+  font-size: 8rem;
+  font-weight: 700;
+  color: rgba(201,151,42,0.04);
+  pointer-events: none;
+  white-space: nowrap;
+  letter-spacing: 0.1em;
+}
+
+.research-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.helix-cards { display: flex; flex-direction: column; gap: 1px; }
+.helix-card {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  background: rgba(22,33,80,0.4);
+  border: 1px solid rgba(201,151,42,0.08);
+  border-left: none;
+  transition: background var(--transition), border-color var(--transition);
+  cursor: none;
+  overflow: hidden;
+}
+.helix-card:hover {
+  background: rgba(30,45,107,0.7);
+  border-color: rgba(201,151,42,0.2);
+}
+.helix-letter {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--teal);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: white;
+  padding: 1.5rem;
+  transition: background var(--transition);
+}
+.helix-card:hover .helix-letter { background: var(--gold); color: var(--navy); }
+.helix-body { padding: 1.25rem 1.5rem; }
+.helix-body h4 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.3rem;
+}
+.helix-body p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+.research-impact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.impact-card {
+  background: rgba(13,148,136,0.06);
+  border: 1px solid rgba(13,148,136,0.15);
+  padding: 1.5rem;
+  position: relative;
+}
+.impact-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--teal);
+}
+.impact-card h5 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+.impact-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+
+.research-status {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  background: rgba(201,151,42,0.06);
+  border: 1px solid rgba(201,151,42,0.2);
+  display: flex; align-items: center; gap: 1rem;
+}
+.status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(201,151,42,0.6);
+  animation: pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.6; }
+}
+.research-status p { font-size: 0.82rem; color: rgba(232,234,240,0.75); line-height: 1.5; }
+.research-status strong { color: var(--gold-light); }
+
+/* ═══════════════════════════════════════════════════
+   EDUCATION
+═══════════════════════════════════════════════════ */
+#education { background: var(--navy-mid); }
+#education::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+.edu-card {
+  background: rgba(15,27,61,0.8);
+  border: 1px solid rgba(201,151,42,0.1);
+  padding: 2rem 2rem 2rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.edu-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+}
+.edu-card:nth-child(1)::before { background: var(--gold); }
+.edu-card:nth-child(2)::before { background: var(--teal); }
+.edu-card:nth-child(3)::before { background: #7C3AED; }
+.edu-card:nth-child(4)::before { background: #059669; }
+.edu-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(201,151,42,0.25);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+.edu-badge {
+  display: inline-flex;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  background: rgba(201,151,42,0.1);
+  color: var(--gold-light);
+  border: 1px solid rgba(201,151,42,0.2);
+  margin-bottom: 1rem;
+}
+.edu-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.3rem;
+  line-height: 1.3;
+}
+.edu-card .edu-inst {
+  font-size: 0.78rem;
+  color: var(--teal-light);
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+}
+.edu-card p { font-size: 0.83rem; color: rgba(232,234,240,0.65); line-height: 1.65; }
+
+/* ═══════════════════════════════════════════════════
+   VALUE PROPOSITION
+═══════════════════════════════════════════════════ */
+#value {
+  background: var(--navy);
+  text-align: center;
+}
+.value-intro {
+  max-width: 650px;
+  margin: 0 auto 4rem;
+  font-size: 1rem;
+  color: rgba(232,234,240,0.7);
+  line-height: 1.85;
+}
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(201,151,42,0.08);
+  text-align: left;
+}
+.value-card {
+  background: rgba(15,27,61,0.9);
+  padding: 2.5rem 2rem;
+  transition: background var(--transition), transform var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.value-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--teal));
+  transition: width 0.5s var(--transition);
+}
+.value-card:hover { background: rgba(22,33,80,0.9); transform: translateY(-3px); }
+.value-card:hover::after { width: 100%; }
+.value-card-num {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  color: rgba(201,151,42,0.15);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.value-card-icon { font-size: 1.5rem; margin-bottom: 0.75rem; display: block; }
+.value-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.75rem;
+}
+.value-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+/* ═══════════════════════════════════════════════════
+   CONTACT / CTA
+═══════════════════════════════════════════════════ */
+#contact {
+  background: var(--navy-mid);
+  padding: 8rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+#contact::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(13,148,136,0.5), transparent);
+}
+
+/* Big background text */
+#contact::after {
+  content: 'CONNECT';
+  position: absolute;
+  bottom: -2rem; right: -1rem;
+  font-family: var(--font-display);
+  font-size: 10rem;
+  font-weight: 700;
+  color: rgba(201,151,42,0.03);
+  pointer-events: none;
+  white-space: nowrap;
+  letter-spacing: 0.1em;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+.contact-left {}
+.contact-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.25;
+  margin-bottom: 1.5rem;
+}
+.contact-tagline em { color: var(--gold); font-style: italic; }
+.contact-desc {
+  font-size: 0.95rem;
+  color: rgba(232,234,240,0.65);
+  line-height: 1.85;
+  margin-bottom: 2.5rem;
+}
+
+.contact-items { display: flex; flex-direction: column; gap: 1rem; }
+.contact-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: rgba(15,27,61,0.6);
+  border: 1px solid rgba(201,151,42,0.1);
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+  cursor: none;
+}
+.contact-item:hover {
+  border-color: rgba(201,151,42,0.3);
+  background: rgba(22,33,80,0.8);
+  transform: translateX(4px);
+}
+.contact-item-icon {
+  width: 36px; height: 36px;
+  background: rgba(201,151,42,0.1);
+  border: 1px solid rgba(201,151,42,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: background var(--transition);
+}
+.contact-item:hover .contact-item-icon {
+  background: rgba(201,151,42,0.2);
+}
+.contact-item-text { flex: 1; }
+.contact-item-label {
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+}
+.contact-item-val {
+  font-size: 0.88rem;
+  color: var(--cream);
+  margin-top: 0.15rem;
+}
+.contact-item-arrow { color: var(--gold); font-size: 0.9rem; }
+
+/* Opportunities */
+.contact-right {}
+.opp-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal-light);
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.opp-title::before { content: ''; width: 1.5rem; height: 1px; background: var(--teal-light); }
+
+.opp-list { display: flex; flex-direction: column; gap: 0.75rem; }
+.opp-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: rgba(13,148,136,0.05);
+  border: 1px solid rgba(13,148,136,0.12);
+  font-size: 0.88rem;
+  color: rgba(232,234,240,0.8);
+  transition: background var(--transition), border-color var(--transition), transform var(--transition);
+}
+.opp-item:hover {
+  background: rgba(13,148,136,0.1);
+  border-color: rgba(13,148,136,0.25);
+  transform: translateX(4px);
+}
+.opp-item::before {
+  content: '→';
+  color: var(--teal-light);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.availability-badge {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  margin-top: 2rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid rgba(5,150,105,0.3);
+  background: rgba(5,150,105,0.06);
+  font-size: 0.78rem;
+  color: #6EE7B7;
+  font-family: var(--font-mono);
+}
+.avail-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #6EE7B7;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════ */
+footer {
+  background: rgba(10,18,42,0.9);
+  padding: 2.5rem 4rem;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid rgba(201,151,42,0.1);
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--cream);
+}
+.footer-logo span { color: var(--gold); }
+.footer-copy {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+}
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color var(--transition);
+}
+.footer-links a:hover { color: var(--gold); }
+
+/* ═══════════════════════════════════════════════════
+   MOBILE
+═══════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  nav { padding: 1.2rem 1.5rem; }
+  nav.scrolled { padding: 0.8rem 1.5rem; }
+  .nav-links { display: none; }
+
+  section { padding: 5rem 1.5rem; }
+  #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; gap: 3rem; }
+  .hero-visual { display: none; }
+  .hero-stats { gap: 1.5rem; }
+
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .about-pillars { grid-template-columns: 1fr; }
+
+  .exp-item { grid-template-columns: 1fr; gap: 0.75rem; }
+  .exp-grid { grid-template-columns: 1fr 1fr; }
+
+  .skills-wrapper { grid-template-columns: 1fr 1fr; }
+
+  .research-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .research-impact { grid-template-columns: 1fr; }
+
+  .edu-grid { grid-template-columns: 1fr; }
+
+  .value-grid { grid-template-columns: 1fr; }
+
+  .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+
+  footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 1.5rem; }
+  #cursor, #cursor-ring { display: none; }
+  body { cursor: auto; }
+  .btn-primary, .btn-secondary, .contact-item, .exp-card { cursor: pointer; }
+}
+
+@media (max-width: 600px) {
+  .skills-wrapper { grid-template-columns: 1fr; }
+  .exp-grid { grid-template-columns: 1fr; }
+  .hero-ctas { flex-direction: column; }
+}
+
+/* ═══════════════════════════════════════════════════
+   PROGRESS BAR
+═══════════════════════════════════════════════════ */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  z-index: 200;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* ═══════════════════════════════════════════════════
+   BACK TO TOP
+═══════════════════════════════════════════════════ */
+#back-top {
+  position: fixed;
+  bottom: 2rem; right: 2rem;
+  width: 44px; height: 44px;
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  cursor: none;
+  z-index: 50;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--transition), transform var(--transition), background var(--transition);
+}
+#back-top.visible { opacity: 1; transform: translateY(0); }
+#back-top:hover { background: var(--gold-light); }
+
+/* ═══════════════════════════════════════════════════
+   SMOOTH SECTION DIVIDERS
+═══════════════════════════════════════════════════ */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,151,42,0.2), transparent);
+}
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progress-bar"></div>
+
+<!-- Custom Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ════════════════ NAV ════════════════ -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">B<span>.</span>Ganji</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ════════════════ HERO ════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">London, United Kingdom · Available for Opportunities</div>
+    <h1 class="hero-name">
+      Bheemeshwar<br>
+      <span class="accent">Ganji</span>
+    </h1>
+    <p class="hero-title">
+      Business Analyst &nbsp;·&nbsp; Career Development Educator<br>
+      Change Management Researcher
+    </p>
+    <p class="hero-summary">
+      Bridging the gap between data-driven strategy and human-centred outcomes. Specialist in insurance domain analysis, higher education career ecosystems, and doctoral-level organisational change research through the HELIX-5 framework.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary"><span>💼 Get In Touch</span></a>
+      <a href="#experience" class="btn-secondary">View My Work ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Students Reached</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Industry Sectors</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-label">HELIX Dimensions</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Faculties Engaged</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="profile-frame">
+      <div class="profile-card">
+        <div class="profile-initials">
+          <div class="initials-circle">BG</div>
+          <div class="profile-info-card">
+            <h3>Bheemeshwar Ganji</h3>
+            <p>Business Analyst · Career Educator</p>
+            <div class="profile-tags">
+              <span class="profile-tag">Insurance</span>
+              <span class="profile-tag">Higher Education</span>
+              <span class="profile-tag">HELIX-5</span>
+              <span class="profile-tag">London, UK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="badge badge-1">✦ HELIX-5 Researcher</div>
+      <div class="badge badge-2">📊 Business Analyst</div>
+      <div class="badge badge-3">🎓 Career Educator</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ════════════════ ABOUT ════════════════ -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-eyebrow reveal">About Me</div>
+      <h2 class="section-title reveal reveal-delay-1">A Professional Who <em>Connects</em> Worlds</h2>
+      <div class="about-text">
+        <p class="reveal reveal-delay-2">
+          I am a <strong>Business Analyst</strong> and <strong>Career Development Educator</strong> with proven experience spanning two distinct professional worlds — the precision-driven environment of UK insurance at Cognizant Technology Solutions, and the people-centred landscape of Higher Education.
+        </p>
+        <p class="reveal reveal-delay-3">
+          My work is defined by an ability to <strong>translate complexity into clarity</strong>: turning ambiguous business requirements into structured solutions, and translating academic learning into real-world professional readiness for students.
+        </p>
+        <p class="reveal reveal-delay-4">
+          At the frontier of my intellectual output is <strong>HELIX-5 Change Architecture™</strong> — an original, doctoral-level framework that bridges Industry 4.0 automation with Industry 5.0 human values, positioning me as both a practitioner and a strategic thinker.
+        </p>
+        <p class="reveal reveal-delay-5">
+          Based in <strong>London, UK</strong>, I am actively seeking roles in business analysis, organisational change, enterprise strategy, or higher education — where I can deliver measurable value from day one.
+        </p>
+      </div>
+    </div>
+
+    <div class="about-pillars reveal reveal-delay-2">
+      <div class="pillar">
+        <span class="pillar-icon">📋</span>
+        <h4>Business Analysis</h4>
+        <p>Requirements elicitation, process mapping (BPMN), gap analysis, BRD/FRD authoring, and UAT coordination in complex insurance environments.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">🎓</span>
+        <h4>Career Education</h4>
+        <p>Designing and delivering MWPF workshops, enterprise facilitation, and career readiness programmes that improve graduate outcomes.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">🔬</span>
+        <h4>Change Research</h4>
+        <p>Original doctoral-level framework development (HELIX-5) bridging Industry 4.0 and 5.0, structured for academic publication.</p>
+      </div>
+      <div class="pillar">
+        <span class="pillar-icon">🤝</span>
+        <h4>Stakeholder Engagement</h4>
+        <p>Cross-functional relationship management with module leaders, employers, students, and technical teams across diverse settings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ EXPERIENCE ════════════════ -->
+<section id="experience">
+  <div class="section-eyebrow reveal">Work Experience</div>
+  <h2 class="section-title reveal reveal-delay-1">Where I've Made an <em>Impact</em></h2>
+  <p class="section-subtitle reveal reveal-delay-2">Professional experience across insurance analytics and higher education career development.</p>
+
+  <div class="exp-timeline">
+
+    <!-- Cognizant -->
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-period">2022 – 2024</div>
+        <div class="exp-company">Cognizant Technology Solutions</div>
+        <div class="exp-location">📍 London, UK</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Business Analyst</div>
+        <div class="exp-sub">Small Commercials · Insurance Domain</div>
+        <p class="exp-desc">
+          Embedded within Cognizant's insurance delivery practice, I served as the analytical bridge between business stakeholders and technology teams on the Small Commercials product portfolio. I was responsible for the end-to-end requirements lifecycle — from stakeholder workshops through to UAT sign-off — operating within an Agile Scrum framework and contributing to regulatory-compliant UK insurance product changes.
+        </p>
+
+        <div class="exp-grid">
+          <div class="exp-card">
+            <h5>Requirements Elicitation</h5>
+            <p>Led SME workshops to gather, document and validate functional & non-functional requirements across the Small Commercials portfolio.</p>
+          </div>
+          <div class="exp-card">
+            <h5>Process Mapping & Optimisation</h5>
+            <p>Produced AS-IS / TO-BE process models using BPMN, identifying inefficiencies and recommending enhancements that improved processing time.</p>
+          </div>
+          <div class="exp-card">
+            <h5>Data Analysis & MI Reporting</h5>
+            <p>Analysed policy, claims and underwriting data; created MI dashboards and executive reports supporting data-led decision-making.</p>
+          </div>
+          <div class="exp-card">
+            <h5>Stakeholder Management</h5>
+            <p>Acted as liaison between business, technology and QA teams; facilitated sprint reviews, UAT sign-off and CAB presentations.</p>
+          </div>
+          <div class="exp-card">
+            <h5>Documentation & Governance</h5>
+            <p>Authored BRDs, FRDs, user stories and traceability matrices compliant with project governance and UK insurance regulatory frameworks.</p>
+          </div>
+          <div class="exp-card">
+            <h5>Agile Delivery</h5>
+            <p>Operated within Agile/Scrum squads; managed backlog prioritisation and contributed to iterative delivery of product increments.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Career Zone -->
+    <div class="exp-item reveal reveal-delay-1">
+      <div class="exp-meta">
+        <div class="exp-period">2024 – Present</div>
+        <div class="exp-company">UK University</div>
+        <div class="exp-location">📍 London, UK</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Career Zone Coordinator</div>
+        <div class="exp-sub">Mental Wealth & Professional Fitness Programme</div>
+        <p class="exp-desc">
+          Within the university's Mental Wealth & Professional Fitness (MWPF) programme, I coordinate, design and deliver career readiness workshops that connect academic learning to real-world professional expectations. I work directly with module leaders across multiple faculties, facilitating enterprise and entrepreneurship education that empowers students to enter the workforce with confidence, clarity and competitive advantage.
+        </p>
+
+        <div class="exp-metrics">
+          <div class="exp-metric">
+            <div class="exp-metric-val">3+</div>
+            <div class="exp-metric-lbl">Faculties Engaged</div>
+          </div>
+          <div class="exp-metric">
+            <div class="exp-metric-val">10+</div>
+            <div class="exp-metric-lbl">Workshops Delivered</div>
+          </div>
+          <div class="exp-metric">
+            <div class="exp-metric-val">200+</div>
+            <div class="exp-metric-lbl">Students Reached</div>
+          </div>
+          <div class="exp-metric">
+            <div class="exp-metric-val">100%</div>
+            <div class="exp-metric-lbl">Module Leader Response Rate</div>
+          </div>
+        </div>
+
+        <div class="exp-grid" style="margin-top:1.5rem">
+          <div class="exp-card">
+            <h5>Session Coordination</h5>
+            <p>Schedule and contextualise Career Zone sessions across faculties, aligning with Term 3 academic calendars and module outcomes.</p>
+          </div>
+          <div class="exp-card">
+            <h5>Enterprise Facilitation</h5>
+            <p>Design and deliver enterprise & entrepreneurship workshops that develop business thinking, problem-solving and commercial awareness.</p>
+          </div>
+          <div class="exp-card">
+            <h5>Curriculum Design</h5>
+            <p>Develop evidence-based session materials, focus-group activities and staff training decks tailored to diverse student cohorts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════ SKILLS ════════════════ -->
+<section id="skills">
+  <div class="section-eyebrow reveal">Core Competencies</div>
+  <h2 class="section-title reveal reveal-delay-1">Skills &amp; <em>Expertise</em></h2>
+  <p class="section-subtitle reveal reveal-delay-2">A rare combination of technical analysis, educational practice, and research-grade thinking.</p>
+
+  <div class="skills-wrapper">
+
+    <div class="skill-group sg-1 reveal">
+      <span class="skill-group-icon">📋</span>
+      <div class="skill-group-title">Business Analysis</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Requirements Elicitation</span>
+        <span class="skill-tag">Process Mapping</span>
+        <span class="skill-tag">BPMN</span>
+        <span class="skill-tag">Gap Analysis</span>
+        <span class="skill-tag">BRD / FRD</span>
+        <span class="skill-tag">User Stories</span>
+        <span class="skill-tag">UAT Coordination</span>
+        <span class="skill-tag">Traceability Matrix</span>
+      </div>
+      <div class="skill-bars">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Requirements Engineering</span><span>92%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:92%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Process Design</span><span>88%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-group sg-2 reveal reveal-delay-1">
+      <span class="skill-group-icon">📊</span>
+      <div class="skill-group-title">Data &amp; Reporting</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Data Analysis</span>
+        <span class="skill-tag">MI Reporting</span>
+        <span class="skill-tag">Excel</span>
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Dashboard Design</span>
+        <span class="skill-tag">KPI Frameworks</span>
+        <span class="skill-tag">Insurance Data</span>
+        <span class="skill-tag">Trend Analysis</span>
+      </div>
+      <div class="skill-bars">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Data Analysis</span><span>85%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Reporting & MI</span><span>88%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-group sg-3 reveal reveal-delay-2">
+      <span class="skill-group-icon">⚙️</span>
+      <div class="skill-group-title">Agile &amp; Governance</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Scrum</span>
+        <span class="skill-tag">Agile Methodology</span>
+        <span class="skill-tag">Backlog Management</span>
+        <span class="skill-tag">RAID Logs</span>
+        <span class="skill-tag">CAB</span>
+        <span class="skill-tag">Sprint Reviews</span>
+        <span class="skill-tag">Stakeholder Mapping</span>
+        <span class="skill-tag">Project Documentation</span>
+      </div>
+      <div class="skill-bars">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Agile / Scrum</span><span>87%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:87%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Project Governance</span><span>83%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:83%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-group sg-4 reveal reveal-delay-3">
+      <span class="skill-group-icon">🎓</span>
+      <div class="skill-group-title">Education &amp; Training</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Workshop Facilitation</span>
+        <span class="skill-tag">Curriculum Design</span>
+        <span class="skill-tag">Career Coaching</span>
+        <span class="skill-tag">Enterprise Education</span>
+        <span class="skill-tag">Staff Training</span>
+        <span class="skill-tag">MWPF Programme</span>
+        <span class="skill-tag">Employability</span>
+        <span class="skill-tag">Student Engagement</span>
+      </div>
+      <div class="skill-bars">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Facilitation</span><span>91%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:91%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Curriculum Design</span><span>85%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-group sg-5 reveal reveal-delay-4">
+      <span class="skill-group-icon">🔬</span>
+      <div class="skill-group-title">Research &amp; Strategy</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Change Management</span>
+        <span class="skill-tag">HELIX-5 Framework</span>
+        <span class="skill-tag">Industry 4.0 / 5.0</span>
+        <span class="skill-tag">Academic Writing</span>
+        <span class="skill-tag">Framework Development</span>
+        <span class="skill-tag">Literature Review</span>
+        <span class="skill-tag">Qualitative Research</span>
+        <span class="skill-tag">Doctoral Research</span>
+      </div>
+      <div class="skill-bars">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Research Methodology</span><span>90%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Strategic Analysis</span><span>88%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-group sg-6 reveal reveal-delay-5">
+      <span class="skill-group-icon">🤝</span>
+      <div class="skill-group-title">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Stakeholder Engagement</span>
+        <span class="skill-tag">Negotiation</span>
+        <span class="skill-tag">Presentation</span>
+        <span class="skill-tag">Cross-functional Working</span>
+        <span class="skill-tag">Communication</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Critical Thinking</span>
+        <span class="skill-tag">Adaptability</span>
+      </div>
+      <div class="skill-bars">
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Communication</span><span>95%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div>
+        </div>
+        <div class="skill-bar-item">
+          <div class="skill-bar-label"><span>Problem Solving</span><span>92%</span></div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" style="width:92%"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════ RESEARCH ════════════════ -->
+<section id="research">
+  <div class="section-eyebrow reveal">Thought Leadership</div>
+  <h2 class="section-title reveal reveal-delay-1">HELIX-5 Change <em>Architecture™</em></h2>
+  <p class="section-subtitle reveal reveal-delay-2">An original, doctoral-level framework bridging Industry 4.0 and Industry 5.0 — built to be academically publishable and organisationally applicable.</p>
+
+  <div class="research-layout">
+
+    <div>
+      <div class="helix-cards">
+        <div class="helix-card reveal">
+          <div class="helix-letter">H</div>
+          <div class="helix-body">
+            <h4>Human-Centric Design</h4>
+            <p>Transformation begins and ends with people. Embedding empathy, dignity, and human experience at the core of every organisational change initiative.</p>
+          </div>
+        </div>
+        <div class="helix-card reveal reveal-delay-1">
+          <div class="helix-letter">E</div>
+          <div class="helix-body">
+            <h4>Emergent Adaptability</h4>
+            <p>Building organisations that are responsive to disruption through dynamic capability, iterative learning, and resilient structural design.</p>
+          </div>
+        </div>
+        <div class="helix-card reveal reveal-delay-2">
+          <div class="helix-letter">L</div>
+          <div class="helix-body">
+            <h4>Layered Intelligence</h4>
+            <p>Integrating AI-powered insights with human judgement — neither replacing nor subordinating, but orchestrating both for superior decision-making.</p>
+          </div>
+        </div>
+        <div class="helix-card reveal reveal-delay-3">
+          <div class="helix-letter">I</div>
+          <div class="helix-body">
+            <h4>Integrated Ecosystems</h4>
+            <p>Cross-system alignment that ensures technology, people, process, and culture move together coherently through transformation journeys.</p>
+          </div>
+        </div>
+        <div class="helix-card reveal reveal-delay-4">
+          <div class="helix-letter">X</div>
+          <div class="helix-body">
+            <h4>X-Factor Innovation</h4>
+            <p>The entrepreneurial edge — the capacity to originate, not merely implement. Creating competitive advantage through genuine strategic innovation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="research-impact reveal reveal-delay-1">
+        <div class="impact-card">
+          <h5>Academic Rigour</h5>
+          <p>Developed to PhD-level standards, incorporating systematic literature review, original theoretical contribution, and a methodology suitable for peer-reviewed journal submission.</p>
+        </div>
+        <div class="impact-card">
+          <h5>Frontier Positioning</h5>
+          <p>Uniquely positioned at the intersection of Industry 4.0 automation and Industry 5.0 human values — a space no existing framework has comprehensively addressed.</p>
+        </div>
+        <div class="impact-card">
+          <h5>Organisational Applicability</h5>
+          <p>Designed for direct application in corporate change programmes, higher education reform, and enterprise strategy — bridging theory and practice.</p>
+        </div>
+        <div class="impact-card">
+          <h5>Original Contribution</h5>
+          <p>No existing change management framework combines all five HELIX dimensions. This represents a genuine gap-filling contribution to the academic and practitioner literature.</p>
+        </div>
+      </div>
+
+      <div class="research-status reveal reveal-delay-2">
+        <div class="status-dot"></div>
+        <p>
+          <strong>Current status:</strong> Framework fully structured and developed for journal submission — demonstrating independent doctoral-level research capacity and strategic intellectual contribution to the field of organisational change management.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════ EDUCATION ════════════════ -->
+<section id="education">
+  <div class="section-eyebrow reveal">Education</div>
+  <h2 class="section-title reveal reveal-delay-1">Academic &amp; Professional <em>Foundations</em></h2>
+  <p class="section-subtitle reveal reveal-delay-2">Continuous learning as a professional philosophy — from formal qualifications to doctoral engagement.</p>
+
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-badge">Ongoing</div>
+      <h3>Doctoral-Level Research Engagement</h3>
+      <div class="edu-inst">Independent · University of East London</div>
+      <p>Development of HELIX-5 Change Architecture™ — an original, publishable framework in organisational change management bridging Industry 4.0 and Industry 5.0. Demonstrates capacity for independent academic contribution at the highest level.</p>
+    </div>
+    <div class="edu-card reveal reveal-delay-1">
+      <div class="edu-badge">Completed</div>
+      <h3>Higher Education — Relevant Discipline</h3>
+      <div class="edu-inst">UK University</div>
+      <p>Undergraduate/postgraduate qualification providing robust analytical, research and communication skills that underpin both business analysis and career education professional practice.</p>
+    </div>
+    <div class="edu-card reveal reveal-delay-2">
+      <div class="edu-badge">Continuous</div>
+      <h3>Business Analysis &amp; Agile Practice</h3>
+      <div class="edu-inst">Professional Development · CPD</div>
+      <p>Self-directed continuing professional development spanning Agile methodologies, Scrum, BPMN process modelling, requirements engineering best practice, and insurance domain-specific knowledge.</p>
+    </div>
+    <div class="edu-card reveal reveal-delay-3">
+      <div class="edu-badge">Ongoing</div>
+      <h3>Career Development &amp; Enterprise Education</h3>
+      <div class="edu-inst">Higher Education Practice · MWPF</div>
+      <p>Practitioner-level development through live delivery of the MWPF programme: workshop design methodology, enterprise facilitation techniques, student engagement strategy, and employability-focused curriculum development.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ VALUE ════════════════ -->
+<section id="value">
+  <div class="section-eyebrow reveal" style="justify-content:center">Why Work With Me</div>
+  <h2 class="section-title reveal reveal-delay-1" style="text-align:center;margin:0 auto 1rem">The Value I <em>Deliver</em></h2>
+  <p class="value-intro reveal reveal-delay-2">
+    I bring a rare combination of technical rigour, human insight, and original thinking. Here is what organisations gain when they work with me.
+  </p>
+
+  <div class="value-grid">
+    <div class="value-card reveal">
+      <div class="value-card-num">01</div>
+      <span class="value-card-icon">🎯</span>
+      <h4>Analytical Precision</h4>
+      <p>I convert ambiguous business challenges into structured, evidence-based requirements and actionable strategic plans that stakeholders trust and teams can execute.</p>
+    </div>
+    <div class="value-card reveal reveal-delay-1">
+      <div class="value-card-num">02</div>
+      <span class="value-card-icon">🏛️</span>
+      <h4>Domain Expertise</h4>
+      <p>Insurance and Higher Education experience delivers rapid onboarding, contextual credibility, and the ability to speak the language of both technical and business stakeholders.</p>
+    </div>
+    <div class="value-card reveal reveal-delay-2">
+      <div class="value-card-num">03</div>
+      <span class="value-card-icon">🌉</span>
+      <h4>Stakeholder Bridge</h4>
+      <p>I connect business, technology and human communities — translating needs across disciplinary boundaries without losing meaning, nuance or strategic intent.</p>
+    </div>
+    <div class="value-card reveal reveal-delay-3">
+      <div class="value-card-num">04</div>
+      <span class="value-card-icon">💡</span>
+      <h4>Innovative Thinking</h4>
+      <p>Doctoral-level framework creation demonstrates capacity to originate, not just implement. This strategic creativity translates directly into competitive advantage for employers.</p>
+    </div>
+    <div class="value-card reveal reveal-delay-4">
+      <div class="value-card-num">05</div>
+      <span class="value-card-icon">🚀</span>
+      <h4>Delivery Focus</h4>
+      <p>Whether a sprint deliverable or an academic-term workshop programme, I consistently produce high-quality, stakeholder-ready outputs — on time, every time.</p>
+    </div>
+    <div class="value-card reveal reveal-delay-5">
+      <div class="value-card-num">06</div>
+      <span class="value-card-icon">⭐</span>
+      <h4>Growth Mindset</h4>
+      <p>From Agile BA practice to enterprise education to original research — I continuously evolve, making me a long-term strategic asset rather than a short-term fix.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ CONTACT ════════════════ -->
+<section id="contact">
+  <div class="contact-layout">
+    <div class="contact-left">
+      <div class="section-eyebrow reveal">Get In Touch</div>
+      <h2 class="contact-tagline reveal reveal-delay-1">
+        Let's Build Something <em>Remarkable</em> Together
+      </h2>
+      <p class="contact-desc reveal reveal-delay-2">
+        I am actively open to opportunities in business analysis, organisational change, higher education strategy, and enterprise roles. If you're looking for someone who brings analytical rigour, educational insight, and original research capability — let's talk.
+      </p>
+
+      <div class="contact-items">
+        <a href="https://www.linkedin.com/in/bheemeshwar-ganji/" target="_blank" rel="noopener" class="contact-item reveal reveal-delay-2">
+          <div class="contact-item-icon">💼</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">LinkedIn Profile</div>
+            <div class="contact-item-val">linkedin.com/in/bheemeshwar-ganji</div>
+          </div>
+          <div class="contact-item-arrow">→</div>
+        </a>
+        <div class="contact-item reveal reveal-delay-3" style="cursor:default">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-val">London, United Kingdom</div>
+          </div>
+        </div>
+        <div class="contact-item reveal reveal-delay-4" style="cursor:default">
+          <div class="contact-item-icon">🕐</div>
+          <div class="contact-item-text">
+            <div class="contact-item-label">Work Preference</div>
+            <div class="contact-item-val">Hybrid · Remote · On-site</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="availability-badge reveal reveal-delay-5">
+        <div class="avail-dot"></div>
+        Currently available for new opportunities
+      </div>
+    </div>
+
+    <div class="contact-right reveal reveal-delay-2">
+      <div class="opp-title">Seeking Opportunities In</div>
+      <div class="opp-list">
+        <div class="opp-item">Business Analysis &amp; Process Improvement</div>
+        <div class="opp-item">Organisational Change &amp; Transformation</div>
+        <div class="opp-item">Higher Education / Career Development</div>
+        <div class="opp-item">Research &amp; Strategy (Industry 5.0)</div>
+        <div class="opp-item">Enterprise Education &amp; Employability</div>
+        <div class="opp-item">Data Analysis &amp; MI Reporting</div>
+        <div class="opp-item">Stakeholder Management Roles</div>
+      </div>
+
+      <div style="margin-top:2.5rem; padding:2rem; background:rgba(22,33,80,0.5); border:1px solid rgba(201,151,42,0.12);">
+        <div style="font-family:var(--font-display); font-size:1.1rem; color:var(--cream); margin-bottom:0.75rem; font-weight:600;">
+          What I Bring on Day One
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.5rem;">
+          <div style="display:flex; align-items:center; gap:0.75rem; font-size:0.83rem; color:rgba(232,234,240,0.7);">
+            <span style="color:var(--teal-light); font-family:var(--font-mono);">✓</span>
+            Insurance domain knowledge &amp; BA methodologies
+          </div>
+          <div style="display:flex; align-items:center; gap:0.75rem; font-size:0.83rem; color:rgba(232,234,240,0.7);">
+            <span style="color:var(--teal-light); font-family:var(--font-mono);">✓</span>
+            Agile delivery experience &amp; governance frameworks
+          </div>
+          <div style="display:flex; align-items:center; gap:0.75rem; font-size:0.83rem; color:rgba(232,234,240,0.7);">
+            <span style="color:var(--teal-light); font-family:var(--font-mono);">✓</span>
+            Proven stakeholder communication &amp; facilitation
+          </div>
+          <div style="display:flex; align-items:center; gap:0.75rem; font-size:0.83rem; color:rgba(232,234,240,0.7);">
+            <span style="color:var(--teal-light); font-family:var(--font-mono);">✓</span>
+            Original research capability (HELIX-5 framework)
+          </div>
+          <div style="display:flex; align-items:center; gap:0.75rem; font-size:0.83rem; color:rgba(232,234,240,0.7);">
+            <span style="color:var(--teal-light); font-family:var(--font-mono);">✓</span>
+            Curriculum design &amp; enterprise education expertise
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer>
+  <div class="footer-logo">B<span>.</span>Ganji</div>
+  <div class="footer-copy">© 2025 Bheemeshwar Ganji · All Rights Reserved</div>
+  <div class="footer-links">
+    <a href="#hero">Top</a>
+    <a href="#experience">Experience</a>
+    <a href="#research">Research</a>
+    <a href="https://www.linkedin.com/in/bheemeshwar-ganji/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+// ── Custom Cursor ──
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top  = my + 'px';
+});
+
+(function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('a, button, .exp-card, .pillar, .skill-group, .helix-card, .opp-item').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width  = '20px';
+    cursor.style.height = '20px';
+    ring.style.width    = '60px';
+    ring.style.height   = '60px';
+    ring.style.borderColor = 'rgba(201,151,42,0.8)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width  = '10px';
+    cursor.style.height = '10px';
+    ring.style.width    = '40px';
+    ring.style.height   = '40px';
+    ring.style.borderColor = 'rgba(201,151,42,0.5)';
+  });
+});
+
+// ── Nav scroll ──
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Progress bar ──
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const total = document.body.scrollHeight - window.innerHeight;
+  progressBar.style.width = (window.scrollY / total * 100) + '%';
+});
+
+// ── Back to top ──
+const backTop = document.getElementById('back-top');
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('visible', window.scrollY > 600);
+});
+
+// ── Reveal on scroll ──
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => io.observe(el));
+
+// ── Skill bar animation ──
+const barEls = document.querySelectorAll('.skill-bar-fill');
+const barIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('animated');
+    }
+  });
+}, { threshold: 0.5 });
+barEls.forEach(el => barIO.observe(el));
+
+// ── Smooth anchor scrolling ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ── Stat counter animation ──
+function animateCounter(el, target, suffix='') {
+  let start = 0;
+  const duration = 1800;
+  const step = timestamp => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target) + suffix;
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const statEls = document.querySelectorAll('.stat-num');
+const statIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const text = e.target.textContent;
+      const num = parseInt(text);
+      const suffix = text.replace(/\d/g,'');
+      animateCounter(e.target, num, suffix);
+      statIO.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+statEls.forEach(el => statIO.observe(el));
+
+// ── Metric counter animation ──
+const metricEls = document.querySelectorAll('.exp-metric-val');
+const metricIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const text = e.target.textContent;
+      const num = parseInt(text);
+      if (!isNaN(num)) {
+        const suffix = text.replace(/[\d]/g, '');
+        animateCounter(e.target, num, suffix);
+      }
+      metricIO.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+metricEls.forEach(el => metricIO.observe(el));
+</script>
+</body>
+</html>
